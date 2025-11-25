@@ -1,0 +1,61 @@
+PUDIN SAEPUDIN
+===============
+> mkdir google-sso-example
+> cd google-sso-example
+> npm init -y
+> npm install express passport passport-google-oauth20 jsonwebtoken dotenv cors
+
+google-sso-jwt/
+│── index.js
+│── .env
+
+
+http://localhost:3000/auth/google/callback
+http://localhost:3001/auth/google/callback
+
+JALANKAN
+> npm install
+> npm run dev
+
+Tahap Demi Tahap
+1. Siapkan Google Cloud Project
+
+Buka: https://console.cloud.google.com
+Buat project baru → misalnya: Company SSO
+Pastikan project di-link ke organisasi Google Workspace Anda.
+
+2. Aktifkan Google Identity / OAuth
+Menu kiri → APIs & Services → OAuth consent screen
+Pilih Internal (hanya untuk user Workspace)
+
+Isi:
+Nama aplikasi (ex: Company SSO)
+Logo (optional)
+Domain perusahaan
+Support email
+Simpan.
+
+3. Buat OAuth Client ID (Web Application)
+
+Pergi ke APIs & Services → Credentials
+Klik Create Credentials → OAuth Client ID
+Tipe aplikasi: Web Application
+Masukkan:
+
+Authorized JavaScript origins
+Misal:
+
+https://system.company.com
+http://localhost:3000
+
+
+Authorized redirect URIs
+Misal:
+
+https://system.company.com/auth/google/callback
+http://localhost:3000/auth/google/callback
+
+
+Simpan → Anda akan mendapatkan:
+Client ID
+Client Secret
